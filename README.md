@@ -37,3 +37,7 @@ python tests/browser_test.py
 ```
 
 The browser test needs Python with Playwright. It saves games with 2.1, updates to 3.0 in the same browser, and then uses every feature.
+
+## Privacy
+
+See the [privacy policy](PRIVACY.md).

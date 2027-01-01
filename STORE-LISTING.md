@@ -36,3 +36,5 @@ No ads, no tracking, no account. Not affiliated with Roblox.
 ## Privacy
 
 Still accurate to say no data is collected by the developer: there is no server. Bookmarks are kept in the browser and, with sync on, in the user's own browser account.
+
+Privacy policy link: https://github.com/jasperdevs/roblox-bookmarker/blob/main/PRIVACY.md
