@@ -419,13 +419,11 @@
 
   // ---- Words and numbers ----
 
+  // Written the way Roblox writes them: 757.2K.
   function shortNumber(n) {
     if (!Number.isFinite(n)) return '';
     for (const [size, unit] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) {
-      if (n >= size) {
-        const v = n / size;
-        return `${v < 10 ? Math.floor(v * 10) / 10 : Math.floor(v)}${unit}`;
-      }
+      if (n >= size * 0.99995 && n >= 1000) return `${Number((n / size).toFixed(1))}${unit}`;
     }
     return String(n);
   }

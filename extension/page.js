@@ -117,7 +117,7 @@
         const now = saved();
         if (!now) await save();
         else await RB.act(root, 'remove', { ids: [now.id] }, 'Bookmark removed.');
-      } }, icon('bookmark'), h('span', null, item ? (folder ? `Saved in ${folder.name}` : 'Bookmarked') : 'Bookmark'));
+      } }, icon(item ? 'bookmarkOn' : 'bookmark'), h('span', null, item ? (folder ? `Saved in ${folder.name}` : 'Bookmarked') : 'Bookmark'));
       row.replaceChildren(main, side);
       if (focused) main.focus();
     }

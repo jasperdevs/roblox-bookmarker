@@ -29,9 +29,10 @@ def home_page():
     i = html.index('<div class="content" id="content"') if '<div class="content" id="content"' in html else html.index('id="content"') 
     head = html[:html.index('<body')]
     bg = "#121215" if theme == "dark" else "#fff"
-    row = "".join('<div style="width:150px"><div style="height:150px;border-radius:12px;background:#5557"></div><p style="margin-top:8px;font-weight:600">Roblox tile</p></div>' for _ in range(6))
+    # Roblox's own tile markup and styles, to compare ours with.
+    row = "".join(f'''<li class="list-item game-card game-tile"><div class="game-card-container"><a class="game-card-link" href="#"><span class="thumbnail-2d-container game-card-thumb-container"><img src="{next(i["imageUrl"] for i in DATA["icons"] if i["targetId"] == v["id"])}"></span><div class="game-card-name game-name-title">{v["name"]}</div><div class="game-card-info"><span class="info-label icon-votes-gray"></span><span class="info-label vote-percentage-label">92%</span><span class="info-label icon-playing-counts-gray"></span><span class="info-label playing-counts-label">{v["playing"] // 1000}K</span></div></a></div></li>''' for v in DATA["games"][:6])
     return f'''{head}<body class="rbx-body builder-font {theme}-theme" style="background:{bg}"><div class="content" id="content" style="max-width:1120px;margin:20px auto;padding:0 12px">
-<div class="game-home-page-container"><h2 style="font-size:20px;font-weight:700;margin-bottom:12px">Continue</h2><div style="display:flex;gap:14px">{row}</div></div></div></body></html>'''
+<div class="game-home-page-container"><div class="container-header"><h2>Continue</h2></div><ul class="hlist games game-cards game-tile-list">{row}</ul></div></div></body></html>'''
 
 def serve(route):
     u = route.request.url

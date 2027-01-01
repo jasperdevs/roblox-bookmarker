@@ -130,9 +130,12 @@ test('search looks everywhere', () => {
 test('words and numbers', () => {
   assert.equal(RB.tidyName('[FREE 🎁] Blox Fruits'), 'Blox Fruits');
   assert.equal(RB.tidyName('[🎃]'), '[🎃]');
-  assert.equal(RB.shortNumber(767316), '767K');
-  assert.equal(RB.shortNumber(1250), '1.2K');
-  assert.equal(RB.shortNumber(12), '12');
+  assert.equal(RB.shortNumber(757234), '757.2K');
+  assert.equal(RB.shortNumber(1250), '1.3K');
+  assert.equal(RB.shortNumber(999), '999');
+  assert.equal(RB.shortNumber(1000), '1K');
+  assert.equal(RB.shortNumber(999_990), '1M');
+  assert.equal(RB.shortNumber(1234567), '1.2M');
   assert.equal(RB.ago(Date.now() - 3 * RB.DAY), '3 days ago');
 });
 

@@ -3,6 +3,8 @@
   const RB = globalThis.RB;
   const { h, icon } = RB;
   const ROWS = 2;
+  const TILE = 150; // the size and gap of Roblox's own tiles
+  const GAP = 14;
   const FRESH = 2 * RB.DAY;
 
   RB.mountLibrary = async (root, { compact = false, intro = null } = {}) => {
@@ -58,8 +60,8 @@
         const liked = RB.rating(live);
         if (state.settings.sort === 'updated' && live.updated) meta.append(h('span', null, `Updated ${RB.ago(live.updated)}`));
         else {
-          if (liked >= 0) meta.append(h('span', { title: 'Players who like it' }, icon('like'), `${Math.round(liked * 100)}%`));
-          meta.append(h('span', { title: 'Playing now' }, icon('users'), RB.shortNumber(live.players)));
+          if (liked >= 0) meta.append(h('span', { title: 'Players who like it' }, icon('like'), `${Math.floor(liked * 100)}%`));
+          meta.append(h('span', { title: 'Playing now' }, icon('players'), RB.shortNumber(live.players)));
         }
       }
       const open = h('a.open', {
@@ -76,7 +78,7 @@
       const more = h('button.act.more', { 'aria-label': `More for ${name}`, 'aria-haspopup': 'menu', onclick: () => gameMenu(more, item) }, icon('more'));
       return [
         open,
-        item.pinned && h('span.pinned', { title: 'Pinned' }, icon('pin')),
+        item.pinned && h('span.pinned', { title: 'Pinned' }, icon('pinOn')),
         h('a.act.play', { href: RB.playUrl(item), draggable: false, title: 'Play', 'aria-label': `Play ${name}`, onclick: (e) => {
           if (!compact) return;
           e.preventDefault(); // A popup can't start another app itself; the tab behind it can.
@@ -214,12 +216,12 @@
       crumbs.replaceChildren(...parts);
 
       const sort = h('button.btn', { title: 'Sort', 'aria-label': `Sort: ${RB.SORTS[state.settings.sort]}`, 'aria-haspopup': 'menu', onclick: () => RB.menu(root, sort, Object.entries(RB.SORTS).map(([id, label]) => ({
-        label, icon: { manual: 'select', added: 'plus', players: 'users', updated: 'history', rating: 'like', name: 'sort' }[id], on: id === state.settings.sort,
+        label, icon: { manual: 'select', added: 'plus', players: 'person', updated: 'history', rating: 'thumb', name: 'sort' }[id], on: id === state.settings.sort,
         run: () => RB.act(root, 'settings', { patch: { sort: id } }),
       }))) }, icon('sort'), !compact && h('span.sort-name', null, RB.SORTS[state.settings.sort] || RB.SORTS.manual));
       if (compact) sort.classList.add('square');
       const more = h('button.btn.square', { title: 'More', 'aria-label': 'More', 'aria-haspopup': 'menu', onclick: () => RB.menu(root, more, [
-        { label: 'New folder', icon: 'folderPlus', run: () => RB.folderDialog(root, { parentId: view.folder }) },
+        { label: 'New folder', icon: 'folder', run: () => RB.folderDialog(root, { parentId: view.folder }) },
         games > 0 && { label: 'Select games', icon: 'select', run: () => { view.selecting = true; view.selected.clear(); draw(); } },
         ...(path.length ? ['-', { label: 'Edit this folder', icon: 'edit', run: () => RB.folderDialog(root, { folder: path.at(-1) }) }] : []),
         '-',
@@ -281,7 +283,7 @@
         { label: 'Play', icon: 'play', run: () => (compact ? chrome.tabs.update({ url: RB.playUrl(item) }) : location.assign(RB.playUrl(item))) },
         { label: 'Open game page', icon: 'open', href: RB.gameUrl(item), target: '_blank' },
         '-',
-        { label: item.pinned ? 'Unpin' : 'Pin to the front', icon: 'pin', run: () => RB.act(root, 'pin', { ids: [item.id], on: !item.pinned }) },
+        { label: item.pinned ? 'Unpin' : 'Pin to the front', icon: item.pinned ? 'pinOn' : 'pin', run: () => RB.act(root, 'pin', { ids: [item.id], on: !item.pinned }) },
         { label: item.note ? 'Edit note' : 'Add a note', icon: 'note', run: () => RB.noteDialog(root, item) },
         { label: 'Move to folder', icon: 'folderMove', run: () => moveMenu(anchor, [item.id]) },
         { label: 'Copy link', icon: 'link', run: () => navigator.clipboard.writeText(RB.gameUrl(item)).then(() => RB.toast(root, 'Link copied.'), () => RB.toast(root, 'Your browser did not allow copying.')) },
@@ -394,7 +396,7 @@
       new ResizeObserver(() => {
         const width = box.clientWidth;
         if (!width) return;
-        const columns = Math.max(1, Math.floor((width + 14) / 164));
+        const columns = Math.max(1, Math.floor((width + GAP) / (TILE + GAP)));
         if (columns !== view.columns) {
           view.columns = columns;
           draw();
