@@ -212,7 +212,7 @@ textarea.field { height: auto; min-height: 140px; padding: 10px 12px; resize: ve
 .save { display: flex; gap: 2px; margin-top: 8px; }
 .save .btn { height: 48px; font-size: 16px; }
 .save .main { flex: 1; min-width: 0; border-radius: 8px 2px 2px 8px; }
-.save .main span { overflow: hidden; text-overflow: ellipsis; }
+.save .main span { line-height: 24px; overflow: hidden; text-overflow: ellipsis; }
 .save .side { width: 48px; border-radius: 2px 8px 8px 2px; }
 .save .on .icon { color: var(--link); }
 

@@ -1,7 +1,7 @@
 """Real browser test. Run: python tests/browser_test.py
 Saves games with version 2.1, swaps in 3.0 in the same profile, then uses every feature.
 Roblox pages and game data are saved copies of real answers, so the result never depends on Roblox."""
-import json, os, pathlib, re, shutil, sys, tempfile
+import hashlib, json, os, pathlib, re, shutil, sys, tempfile
 os.environ["PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS"] = "1"  # lets the test answer the extension's own requests
 from playwright.sync_api import sync_playwright, expect
 
@@ -53,9 +53,22 @@ def api(route):
     else: data = [v for v in DATA["games"] if str(v["id"]) in want]
     route.fulfill(status=200, content_type="application/json", body=json.dumps({"data": data, "nextPageCursor": None}))
 
+# Roblox's pictures and styles are downloaded once and kept, so a slow server cannot stall the test.
+CACHE = pathlib.Path(tempfile.gettempdir()) / "rb-test-files"; CACHE.mkdir(exist_ok=True)
+def asset(route):
+    f = CACHE / hashlib.sha256(route.request.url.encode()).hexdigest()
+    if not f.exists():
+        try:
+            r = route.fetch(timeout=8000)
+            if r.status != 200: return route.fulfill(status=r.status, body="")
+            f.with_suffix(".type").write_text(r.headers.get("content-type", "")); part = f.with_suffix(f".{os.getpid()}"); part.write_bytes(r.body()); part.replace(f)
+        except Exception: return route.abort()
+    route.fulfill(status=200, content_type=f.with_suffix(".type").read_text(), headers={"access-control-allow-origin": "*"}, body=f.read_bytes())
+
 def start(p):
     c = p.chromium.launch_persistent_context(str(WORK / "profile"), headless=True, channel="chromium", viewport={"width": 1280, "height": 900},
         args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
+    c.route(re.compile(r"https://[a-z0-9.]+\.rbxcdn\.com/"), asset)
     c.route("https://www.roblox.com/**", serve)
     c.route(re.compile(r"https://(games|thumbnails)\.roblox\.com/"), api)
     return c
