@@ -1,0 +1,176 @@
+{
+ "games": [
+  {
+   "id": 994732206,
+   "name": "[FREE 🎁] Blox Fruits",
+   "playing": 757385,
+   "updated": "2026-12-28T23:49:50.714Z",
+   "creator": {
+    "name": "Gamer Robot Inc"
+   },
+   "rootPlaceId": 2753915549
+  },
+  {
+   "id": 1686885941,
+   "name": "Brookhaven 🎁RP",
+   "playing": 361646,
+   "updated": "2026-12-30T21:10:58.217Z",
+   "creator": {
+    "name": "Brookhaven by Voldex"
+   },
+   "rootPlaceId": 4924922222
+  },
+  {
+   "id": 383310974,
+   "name": "[🎄] Adopt Me!",
+   "playing": 196537,
+   "updated": "2026-12-30T01:00:02.66Z",
+   "creator": {
+    "name": "Uplift Games"
+   },
+   "rootPlaceId": 920587237
+  },
+  {
+   "id": 66654135,
+   "name": "Murder Mystery 2",
+   "playing": 240930,
+   "updated": "2026-12-19T04:33:36.223Z",
+   "creator": {
+    "name": "Nikilis"
+   },
+   "rootPlaceId": 142823291
+  },
+  {
+   "id": 111958650,
+   "name": "[❄️] Arsenal",
+   "playing": 2936,
+   "updated": "2027-01-01T01:25:36.482Z",
+   "creator": {
+    "name": "ROLVe"
+   },
+   "rootPlaceId": 286090429
+  },
+  {
+   "id": 245662005,
+   "name": "Jailbreak [💰]",
+   "playing": 6221,
+   "updated": "2026-12-28T17:07:38.55Z",
+   "creator": {
+    "name": "Badimo"
+   },
+   "rootPlaceId": 606849621
+  },
+  {
+   "id": 65241,
+   "name": "Natural Disaster Survival",
+   "playing": 12009,
+   "updated": "2026-11-24T20:03:22.055Z",
+   "creator": {
+    "name": "Stickmasterluke"
+   },
+   "rootPlaceId": 189707
+  },
+  {
+   "id": 321778215,
+   "name": "[New Years!🎉] Royale High",
+   "playing": 3847,
+   "updated": "2026-12-31T18:50:25.926Z",
+   "creator": {
+    "name": "callmehbob"
+   },
+   "rootPlaceId": 735030788
+  }
+ ],
+ "votes": [
+  {
+   "id": 994732206,
+   "upVotes": 13145649,
+   "downVotes": 1082367
+  },
+  {
+   "id": 1686885941,
+   "upVotes": 8945327,
+   "downVotes": 1464361
+  },
+  {
+   "id": 383310974,
+   "upVotes": 9724163,
+   "downVotes": 1519989
+  },
+  {
+   "id": 66654135,
+   "upVotes": 11150091,
+   "downVotes": 1135322
+  },
+  {
+   "id": 111958650,
+   "upVotes": 5141302,
+   "downVotes": 668018
+  },
+  {
+   "id": 245662005,
+   "upVotes": 5824284,
+   "downVotes": 813321
+  },
+  {
+   "id": 65241,
+   "upVotes": 4468635,
+   "downVotes": 453494
+  },
+  {
+   "id": 321778215,
+   "upVotes": 3274141,
+   "downVotes": 537597
+  }
+ ],
+ "icons": [
+  {
+   "targetId": 994732206,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 65241,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-ac1c764a99cfae201fd4fe916170a218/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 111958650,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-804afb6ec60e88ba3567bfaf6a20e37d/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 1686885941,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-ab43030cbcb4fd303de0626792acc93f/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 245662005,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-370570a824d88c089772e280311c2973/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 383310974,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-36b8b0ef2dc6037a4698801cc7ce4896/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 321778215,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-10ec05ea6db9d855846ea114c898de34/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  },
+  {
+   "targetId": 66654135,
+   "state": "Completed",
+   "imageUrl": "https://tr.rbxcdn.com/180DAY-3ac5af325970a745b0156a5358174169/256/256/Image/Webp/noFilter",
+   "version": "TN3"
+  }
+ ]
+}
